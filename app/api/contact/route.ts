@@ -6,19 +6,12 @@ import {
   hasContactErrors,
 } from "@/components/Contact/contactValidation";
 
-// const PARISH_EMAIL =
-//   process.env.PARISH_EMAIL ?? "stphilip.smethwick@rcaob.org.uk";
-// const FROM_ADDRESS =
-//   process.env.FROM_EMAIL ?? "St. Philip Neri <onboarding@resend.dev>";
+const PARISH_EMAIL =
+  process.env.PARISH_EMAIL ?? "stphilip.smethwick@rcaob.org.uk";
+const FROM_ADDRESS =
+  process.env.FROM_EMAIL ?? "St. Philip Neri <onboarding@stphilipsparish.co.uk>";
 
-// ── TODO: replace with verified domain sender before going live ──────────────
-// Once you verify a domain in Resend dashboard, update FROM_ADDRESS to:
-// "St. Philip Neri <noreply@yourdomain.com>"
-const FROM_ADDRESS = "onboarding@resend.dev";
 
-// ── TODO: restore to parish email before going live ──────────────────────────
-// const PARISH_EMAIL = process.env.PARISH_EMAIL ?? "stphilip.smethwick@rcaob.org.uk";
-const PARISH_EMAIL = "unaben@yahoo.com";
 
 export async function POST(req: NextRequest) {
   const resend = new Resend(process.env.RESEND_API_KEY);

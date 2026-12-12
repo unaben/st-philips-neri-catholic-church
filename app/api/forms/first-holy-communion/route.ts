@@ -8,19 +8,10 @@ import { renderCallout, renderDetailRow, renderDetailTable, renderEmailShell } f
 import { registrationStore } from '@/lib/storage/registrationStore';
 import { generateReferenceId } from '@/components/forms/shared/submissionId';
 
-// ── TODO: replace with verified domain sender before going live ──────────────
-// Once you verify a domain in Resend, set FROM_EMAIL in .env to something like
-// "St. Philip Neri <noreply@yourdomain.com>". Resend's shared sandbox domain
-// (onboarding@resend.dev) can only send to the account owner's own inbox.
-// const FROM_ADDRESS = process.env.FROM_EMAIL ?? 'onboarding@resend.dev';
-const FROM_ADDRESS = 'onboarding@resend.dev';
-
-// ── TODO: once a domain is verified, PARISH_EMAIL is the real inbox to use ───
-// Until then, mail can only land in NEXT_PUBLIC_DEV_EMAIL (the Resend account
-// owner's inbox), so that's the fallback here.
-// const PARISH_EMAIL =
-//   process.env.PARISH_EMAIL ?? process.env.NEXT_PUBLIC_DEV_EMAIL ?? 'stphilip.smethwick@rcaob.org.uk';
-const PARISH_EMAIL = 'unaben@yahoo.com';
+const PARISH_EMAIL =
+  process.env.PARISH_EMAIL ?? "stphilip.smethwick@rcaob.org.uk";
+const FROM_ADDRESS =
+  process.env.FROM_EMAIL ?? "St. Philip Neri <onboarding@stphilipsparish.co.uk>";
 
 const ACCENT = '#7a1f2b';
 
